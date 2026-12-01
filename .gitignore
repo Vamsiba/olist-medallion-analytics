@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local raw data and generated warehouse database
+data/raw/*.csv
+warehouse/*.duckdb
