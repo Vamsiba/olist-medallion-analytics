@@ -1,9 +1,25 @@
-import streamlit as st
+from pathlib import Path
+import subprocess
+import sys
+
 import duckdb
 import plotly.express as px
+import streamlit as st
 
 st.set_page_config(page_title="Olist E-Commerce Analytics", layout="wide")
 st.title("Olist E-Commerce Executive & Logistics Analytics")
+
+db_path = Path("warehouse/olist.duckdb")
+if not db_path.exists():
+    with st.spinner("Building DuckDB medallion warehouse from pipeline scripts..."):
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        for script in [
+            "pipelines/01_bronze_ingest.py",
+            "pipelines/02_silver_transform.py",
+            "pipelines/03_gold_star_schema.py",
+            "pipelines/04_data_quality_tests.py",
+        ]:
+            subprocess.run([sys.executable, script], check=True)
 
 con = duckdb.connect("warehouse/olist.duckdb", read_only=True)
 
