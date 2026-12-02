@@ -21,7 +21,12 @@ Notebook: [olist_medallion_databricks.ipynb](olist_medallion_databricks.ipynb)
 
 This shows an association, not proof that lateness caused the low scores.
 The table covers delivered orders that have both a delivery date and a review,
-so it totals 95,824 rather than the 96,478 delivered orders above.
+so it totals 95,824 rather than the 96,478 delivered orders in the DuckDB metrics.
+
+**Gold KPI table in Databricks**
 
 ![Delivery vs review](kpi_delivery_vs_review.png)
+
+**Delta table history (MERGE and time travel)**
+
 ![Delta history](delta_history.png)
